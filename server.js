@@ -11,7 +11,7 @@ app.disable("x-powered-by");
 app.use(express.json({ limit: "32kb" }));
 
 app.get("/validation-key.txt", (_req, res) => {
-  res.type("text/plain").send("aa97056234e418caefd5b2a3cd1fadc469f4af6c1378521f6ce8ffa5094c6e9a02fa64744d52c8f8a3b2f08d46b5f6bf73b527f50e0f8ea7d5e47357127c88d");
+  res.type("text/plain").send("aa97056234e418caefd5b2a3cd1dfadc469f4af6c1378521f6ce8ffa5094c6e9a02fa64744d52c8f8a3b2f08d46b5f6bf73b527f50e0f8ea7d5e47357127c88d");
 });
 
 let businesses = [];
