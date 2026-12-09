@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="description" content="RaPid — garages, taxi, and roadside rescue paid with Pi.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>RaPid</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+       <img src="/RAPID.jpg" alt="RaPid" style="width:42px;height:42px;border-radius:10px;border:1px solid #22f0ff;box-shadow:0 0 10px rgba(34,240,255,0.4);object-fit:cover;">
+
+        <div>
+          <p class="logo">RA<span>P</span>ID</p>
+          <p class="tagline">Radar · Taxi · Rescue</p>
+        </div>
+      </div>
+      <button type="button" id="connect-btn" class="wallet-btn">Connect Pi Wallet</button>
+      <p id="wallet-status" class="sr-only" aria-live="polite"></p>
+    </header>
+    <p id="config-banner" class="banner" hidden>Add PI_API_KEY to the server .env before a Pi payment can be approved. The app is in sandbox mode.</p>
+
+    <main>
+      <section id="panel-radar" class="panel active" aria-labelledby="radar-title">
+        <div class="panel-head">
+          <p class="eyebrow">Tab 01</p>
+          <h2 id="radar-title">Radar Map</h2>
+          <p class="lede">Garages, tire centers, and auto-parts stores that accept Pi.</p>
+        </div>
+        <div class="filters" role="toolbar" aria-label="Filter places">
+          <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="garage" aria-pressed="false">Garages</button>
+          <button type="button" class="chip" data-filter="tires" aria-pressed="false">Tire centers</button>
+          <button type="button" class="chip" data-filter="parts" aria-pressed="false">Auto parts</button>
+        </div>
+        <div class="map-wrap">
+          <div id="map" role="region" aria-label="Map of nearby Pi businesses"></div>
+          <div class="radar-sweep" aria-hidden="true"></div>
+          <button type="button" id="recenter" class="map-btn">My position</button>
+        </div>
+        <p id="gps-radar" class="gps-line">Waiting for GPS…</p>
+        <h3 class="section-label" id="list-label">Nearby</h3>
+        <div id="biz-list" class="biz-list" aria-labelledby="list-label"></div>
+
+        <h3 class="section-label">Register Business</h3>
+        <form id="register-form" class="card-form">
+          <label for="biz-name">Business name</label>
+          <input id="biz-name" name="name" required maxlength="80" autocomplete="organization" placeholder="Helix Motor Works">
+          <label for="biz-category">Category</label>
+          <select id="biz-category" name="category" required>
+            <option value="garage">Garage</option>
+            <option value="tires">Tire center</option>
+            <option value="parts">Auto-parts store</option>
+          </select>
+          <label for="biz-address">Address</label>
+          <input id="biz-address" name="address" maxlength="160" autocomplete="street-address" placeholder="Street, city">
+          <label for="biz-pi">Pi username <span class="fine">(optional)</span></label>
+          <input id="biz-pi" name="piUsername" maxlength="40" autocomplete="username" placeholder="username">
+          <label for="biz-note">Note</label>
+          <textarea id="biz-note" name="note" maxlength="200" placeholder="What you offer, and that you take Pi"></textarea>
+          <p id="register-gps" class="fine">The pin uses your live GPS fix.</p>
+          <button type="submit" class="submit-btn" id="register-btn">Add to radar</button>
+        </form>
+      </section>
+
+      <section id="panel-taxi" class="panel" aria-labelledby="taxi-title">
+        <div class="panel-head">
+          <p class="eyebrow">Tab 02</p>
+          <h2 id="taxi-title">RaPid Taxi</h2>
+          <p class="lede">Set pickup and destination. The estimate is in Pi, then you pay in the Pi sheet.</p>
+        </div>
+        <form id="taxi-form">
+          <label for="pickup">Pickup</label>
+          <div class="row">
+            <input id="pickup" name="pickup" maxlength="180" autocomplete="street-address" placeholder="Address or landmark" required>
+            <button type="button" id="use-gps" class="ghost-btn">Use GPS</button>
+          </div>
+          <label for="destination">Destination</label>
+          <input id="destination" name="destination" maxlength="180" autocomplete="street-address" placeholder="Where to?" required>
+          <article class="quote-card" aria-live="polite">
+            <p class="eyebrow">Estimated fare</p>
+            <p class="fare" id="fare-amount">— <small>Pi</small></p>
+            <p class="fine" id="fare-detail">Enter both places to estimate distance and fare.</p>
+          </article>
+          <p id="taxi-status" class="status" aria-live="polite"></p>
+          <button type="submit" class="pay-btn" id="book-btn">Book &amp; Pay with Pi</button>
+        </form>
+      </section>
+
+      <section id="panel-sos" class="panel" aria-labelledby="sos-title">
+        <div class="panel-head">
+          <p class="eyebrow">Tab 03</p>
+          <h2 id="sos-title">SOS Roadside Rescue</h2>
+          <p class="lede">Urgent parts and roadside help, paid in Pi. This does not call public emergency services.</p>
+        </div>
+        <div class="sos-grid" role="list">
+          <button type="button" class="sos-card" data-service="flat-tire" role="listitem">
+            <strong>Flat Tire</strong>
+            <span class="meta">On-site change or plug</span>
+            <span class="price-tag">8 Pi</span>
+          </button>
+          <button type="button" class="sos-card" data-service="dead-battery">
+            <strong>Dead Battery</strong>
+            <span class="meta">Jump start</span>
+            <span class="price-tag">6 Pi</span>
+          </button>
+          <button type="button" class="sos-card" data-service="towing">
+            <strong>Towing</strong>
+            <span class="meta">Nearest Pi garage</span>
+            <span class="price-tag">25 Pi</span>
+          </button>
+          <button type="button" class="sos-card" data-service="urgent-part">
+            <strong>Urgent Part Delivery</strong>
+            <span class="meta">Priority parts run</span>
+            <span class="price-tag">12 Pi</span>
+          </button>
+        </div>
+        <div class="live-box">
+          <p class="eyebrow">Live GPS</p>
+          <p id="gps-sos">Waiting for a fix…</p>
+        </div>
+        <p class="warn">If someone is hurt or you are in danger, call your local emergency number before using RaPid.</p>
+        <p id="sos-status" class="status" aria-live="polite"></p>
+        <button type="button" class="pay-btn" id="sos-btn">Request Help &amp; Pay Pi</button>
+      </section>
+    </main>
+
+    <footer class="legal-bar">
+      <a href="/privacy" data-legal="privacy">Privacy Policy</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms" data-legal="terms">Terms of Service</a>
+    </footer>
+    <nav class="tabbar" role="tablist" aria-label="RaPid">
+      <button type="button" class="tab active" role="tab" data-tab="radar" aria-selected="true" aria-controls="panel-radar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 12 L19 6"/></svg>
+        <span>Radar</span>
+      </button>
+      <button type="button" class="tab" role="tab" data-tab="taxi" aria-selected="false" aria-controls="panel-taxi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15h16l-1.2-4.2A2 2 0 0 0 16.9 9H7.1a2 2 0 0 0-1.9 1.4L4 15z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/><path d="M6 9l1.5-3h9L18 9"/></svg>
+        <span>Taxi</span>
+      </button>
+      <button type="button" class="tab" role="tab" data-tab="sos" aria-selected="false" aria-controls="panel-sos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.4 7.8-8 9-4.6-1.2-8-4-8-9V7l8-4z"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+        <span>SOS</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="legal-dialog" class="legal-dialog" aria-labelledby="legal-title">
+    <div class="legal-dialog-bar">
+      <h2 id="legal-title">Legal</h2>
+      <button type="button" class="text-btn" id="legal-close">Close</button>
+    </div>
+    <div id="legal-body" class="legal-copy"></div>
+  </dialog>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script>
+    if (window.Pi) {
+      Pi.init({ version: "2.0", sandbox: true });
+    }
+  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
