@@ -4,7 +4,7 @@ const path = require("path");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const PI_API_URL = (process.env.PI_API_URL || "https://minepi.com").replace(/\/$/, "");
+const PI_API_URL = (process.env.PI_API_URL || "https://api.minepi.com").replace(/\/$/, "");
 const PUBLIC_DIR = path.join(__dirname, "public");
 
 app.disable("x-powered-by");
@@ -12,7 +12,9 @@ app.use(express.json({ limit: "32kb" }));
 
 app.get("/validation-key.txt", (_req, res) => {
   res.type("text/plain").send("776f603477d14aeff5eec279ad0010cbe6ed1c97b544fb55e08e062d9af3d6b12f721d6a8aa9861a4e243fbf78bca260cee04a1beae6490fb7e4ad2c47d5c4d6");
-});
+});app.get(["/privacy", "/privacy.html"], (_req, res) => res.type("text/plain").send("Privacy Policy - RaPid: We only use your Pi username and payment ID to process Pi Network transactions. GPS is only used locally on your device. We never sell personal data."));
+app.get(["/terms", "/terms.html"], (_req, res) => res.type("text/plain").send("Terms of Service - RaPid: Use RaPid for legitimate taxi bookings, roadside assistance, and auto directory listings within Pi Network. Always call local emergency services first in life-threatening situations."));
+
 
 let businesses = [];
 
