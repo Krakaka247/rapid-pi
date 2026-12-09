@@ -5,8 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const app = express();
-app.get('/validation-key.txt', (req, res) => res.type('text/plain').send('aa97056234e418caefd5b2a3cd1fadc469f4af6c1378521f6ce8ffa5094c6e9a02fa64744d52c8f8a3b2f08d46b5f6bf73b527f50e0f8ea7d5e47357127c88d'));
-
+app.get('/validation-key.txt', (req, res) => res.type('text/plain').send('aa97056234e418caefd5b2a3cd1fadc469f4af6c1378521f6ce8ffa5094c6e9a02fa64744d52c8f8a3b2f08d46b5f6bf73b527f50e0f8ea7d5e47357127c88d'.trim()));
 const PORT = Number(process.env.PORT) || 3000;
 const PI_API_URL = (process.env.PI_API_URL || "https://api.minepi.com").replace(/\/$/, "");
 const DATA_DIR = path.join(__dirname, "data");
