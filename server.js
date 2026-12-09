@@ -403,3 +403,4 @@ app.listen(PORT, () => {
     console.warn("PI_API_KEY is empty. Copy .env.example to .env and add a sandbox key before payments can complete.");
   }
 });
+module.exports = app;
