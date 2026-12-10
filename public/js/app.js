@@ -667,4 +667,29 @@ document.querySelectorAll(".subtab").forEach((b) => {
     p.querySelectorAll(".subpanel").forEach((s) => s.classList.toggle("active", s.id === `sub-${b.dataset.sub}`));
   });
 });
+let tipAmount = 1;
+document.querySelectorAll(".tip-chip").forEach((c) => {
+  c.addEventListener("click", () => {
+    tipAmount = Number(c.dataset.tip || 1);
+    document.querySelectorAll(".tip-chip").forEach((x) => x.classList.toggle("active", x === c));
+  });
+});
+
+document.querySelectorAll(".star-btn").forEach((s) => {
+  s.addEventListener("click", () => {
+    const n = Number(s.dataset.stars || 5);
+    document.querySelectorAll(".star-btn").forEach((x) => x.classList.toggle("active", Number(x.dataset.stars) <= n));
+  });
+});
+
+document.getElementById("tip-btn")?.addEventListener("click", () => {
+  const drv = document.getElementById("tip-driver")?.value.trim() || "RaPid Driver";
+  runPiPayment({ amount: tipAmount, memo: `Tip for ${drv}`, metadata: { type: "tip", driver: drv } }, "tip-status");
+});
+
+document.querySelectorAll(".plan-buy").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    runPiPayment({ amount: Number(btn.dataset.price), memo: btn.dataset.plan, metadata: { type: "care", plan: btn.dataset.plan } }, "plan-status");
+  });
+});
 
