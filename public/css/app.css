@@ -294,7 +294,7 @@ input:focus, select:focus, textarea:focus {
 .legal-bar a:hover { text-decoration: underline; }
 .tabbar {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
   background: rgba(8, 8, 14, 0.94);
@@ -443,3 +443,27 @@ input:focus, select:focus, textarea:focus {
 @media (prefers-reduced-motion: reduce) {
   .radar-sweep, .user-pin .pulse::after { animation: none; }
 }
+.subtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+#panel-sos .subtabs { grid-template-columns: 1fr 1fr; }
+.subtab { padding: 9px 8px; border-radius: 10px; background: #141622; border: 1px solid #2a2e44; color: #9da3be; font-size: 0.82rem; font-weight: 600; }
+.subtab.active { background: #1c2236; border-color: #22f0ff; color: #22f0ff; }
+.subpanel { display: none; }
+.subpanel.active { display: block; }
+.card-box, .miles-hero { padding: 14px; border-radius: 14px; background: #131520; border: 1px solid #2a2e44; margin-top: 12px; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.star-row, .tip-row, .badge-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.star-btn { padding: 6px 10px; border-radius: 8px; background: #1a1d2d; border: 1px solid #2a2e44; color: #666c85; font-size: 1.2rem; }
+.star-btn.active { color: #f5c542; border-color: #f5c542; }
+.badge-pill, .tier-badge { padding: 5px 10px; border-radius: 999px; background: #1d2033; border: 1px solid #f5c542; color: #f5c542; font-size: 0.8rem; font-weight: 600; }
+.full-btn { width: 100%; margin-top: 10px; }
+.compact-btn { width: auto; margin-top: 0; padding: 0 16px; }
+.progress-track { height: 8px; background: #0c0d14; border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
+.progress-fill { height: 100%; background: #f5c542; }
+.switch { position: relative; width: 46px; height: 26px; flex: 0 0 auto; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; inset: 0; background: #262a3d; border-radius: 99px; }
+.slider::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+.switch input:checked + .slider { background: #22f0ff; }
+.switch input:checked + .slider::before { transform: translateX(20px); background: #0b0c12; }
+.radar-sweep { display: none; }
