@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>RaPid Pi — Mobility, Delivery &amp; Roadside Super App</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com" crossorigin="">
   <link rel="stylesheet" href="/css/app.css">
   <script src="https://minepi.com"></script>
@@ -53,23 +50,21 @@
 
         <div id="sub-radar-map" class="subpanel active">
           <div class="filters" role="group" aria-label="Category filters">
-            <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="chip" data-filter="garage" aria-pressed="false">Garages</button>
-            <button type="button" class="chip" data-filter="tires" aria-pressed="false">Tires</button>
-            <button type="button" class="chip" data-filter="parts" aria-pressed="false">Auto Parts</button>
-            <button type="button" class="chip" data-filter="food" aria-pressed="false">Food</button>
-            <button type="button" class="chip" data-filter="supermarket" aria-pressed="false">Supermarkets</button>
-            <button type="button" class="chip" data-filter="carwash" aria-pressed="false">Car Wash</button>
-            <button type="button" class="chip" data-filter="ev" aria-pressed="false">EV Charge</button>
-            <button type="button" class="chip" data-filter="rental" aria-pressed="false">Car Share</button>
+            <button type="button" class="chip active" data-filter="all">All</button>
+            <button type="button" class="chip" data-filter="garage">Garages</button>
+            <button type="button" class="chip" data-filter="tires">Tires</button>
+            <button type="button" class="chip" data-filter="parts">Auto Parts</button>
+            <button type="button" class="chip" data-filter="food">Food</button>
+            <button type="button" class="chip" data-filter="supermarket">Supermarkets</button>
+            <button type="button" class="chip" data-filter="carwash">Car Wash</button>
+            <button type="button" class="chip" data-filter="ev">EV Charge</button>
+            <button type="button" class="chip" data-filter="rental">Car Share</button>
           </div>
-
           <div class="map-wrap">
             <div id="map"></div>
             <button id="recenter" class="map-btn" type="button">Center GPS</button>
           </div>
           <p id="gps-radar" class="gps-line">Locating GPS…</p>
-
           <h3 class="section-label">Closest Pi Partners</h3>
           <div id="biz-list" class="biz-list"></div>
         </div>
@@ -81,22 +76,17 @@
                 <h3>Pioneer Presence (Opt-In)</h3>
                 <p class="fine">Off by default (Ghost Mode). Uses a ~180m privacy offset when active.</p>
               </div>
-              <label class="switch">
-                <input id="presence-toggle" type="checkbox">
-                <span class="slider"></span>
-              </label>
+              <label class="switch"><input id="presence-toggle" type="checkbox"><span class="slider"></span></label>
             </div>
-            <label for="presence-status">Your Status Note (optional)</label>
+            <label for="presence-status">Status Note</label>
             <div class="row">
-              <input id="presence-status" type="text" maxlength="40" placeholder="e.g. Cruising, Charging EV, Coffee break">
+              <input id="presence-status" type="text" maxlength="40" placeholder="e.g. Cruising, Charging EV">
               <button id="presence-save" class="ghost-btn" type="button">Update</button>
             </div>
             <p id="presence-info" class="status"></p>
           </div>
-
           <div class="card-box">
             <h3>Post Live Road Alert (+10 Pi Miles)</h3>
-            <p class="fine">Report hazards, traffic, or free EV chargers to help fellow Pioneers.</p>
             <label for="alert-kind">Alert Type</label>
             <select id="alert-kind">
               <option value="Traffic / Accident">Traffic / Accident</option>
@@ -109,15 +99,13 @@
             <input id="alert-note" type="text" maxlength="80" placeholder="e.g. Lane closed near exit 4">
             <button id="post-alert-btn" class="submit-btn" type="button">Share Alert on Radar</button>
           </div>
-
-          <h3 class="section-label">Visible Pioneers &amp; Live Alerts Nearby</h3>
+          <h3 class="section-label">Visible Pioneers &amp; Alerts Nearby</h3>
           <div id="social-list" class="biz-list"></div>
         </div>
 
         <div id="sub-radar-join" class="subpanel">
           <form id="register-form" class="card-box">
-            <h3>Register a Business or Merchant</h3>
-            <p class="fine">Pin your garage, restaurant, shop, or charging point on RaPid.</p>
+            <h3>Register a Business</h3>
             <label for="biz-name">Business Name</label>
             <input id="biz-name" type="text" required placeholder="e.g. Apex Auto &amp; EV Hub">
             <label for="biz-category">Category</label>
@@ -133,18 +121,17 @@
             </select>
             <label for="biz-address">Street &amp; City</label>
             <input id="biz-address" type="text" placeholder="Main Street 12, Amsterdam">
-            <label for="biz-pi">Pi Username (for verification badge)</label>
+            <label for="biz-pi">Pi Username</label>
             <input id="biz-pi" type="text" placeholder="@yourpiusername">
-            <label for="biz-note">Services &amp; Opening Hours</label>
-            <textarea id="biz-note" placeholder="Accepts Pi for parts, diagnostics, or takeaway orders."></textarea>
-            <p id="register-gps" class="fine">Waiting for GPS to place your business pin…</p>
+            <label for="biz-note">Services &amp; Hours</label>
+            <textarea id="biz-note" placeholder="Accepts Pi for parts, diagnostics, or orders."></textarea>
+            <p id="register-gps" class="fine">Waiting for GPS to pin your business…</p>
             <button id="register-btn" class="submit-btn" type="submit">Pin Business on Radar</button>
           </form>
 
           <form id="driver-form" class="card-box">
             <h3>Sign Up as Driver or Courier</h3>
-            <p class="fine">Earn Pi directly for taxi rides, food delivery, and urgent parcels.</p>
-            <label for="drv-name">Full Name or Display Name</label>
+            <label for="drv-name">Full Name</label>
             <input id="drv-name" type="text" required placeholder="e.g. Alex Mercer">
             <label for="drv-pi">Verified Pi Username</label>
             <input id="drv-pi" type="text" required placeholder="@driverusername">
@@ -161,14 +148,15 @@
               <option value="Taxi &amp; Delivery">All-Round (Taxi &amp; Delivery)</option>
               <option value="Taxi Rides Only">Taxi Rides Only</option>
               <option value="Food &amp; Grocery Delivery">Food &amp; Grocery Delivery</option>
-              <option value="Urgent Parts &amp; Merchant Courier">Urgent Parts &amp; Merchant Courier</option>
+              <option value="Urgent Parts Courier">Urgent Parts &amp; Merchant Courier</option>
             </select>
-            <label for="drv-city">Operating City / Region</label>
+            <label for="drv-city">Operating City</label>
             <input id="drv-city" type="text" placeholder="e.g. Rotterdam / Zaltbommel">
             <button id="driver-btn" class="submit-btn" type="submit">Register as Verified Driver</button>
           </form>
         </div>
-      </section>      <section id="panel-taxi" class="panel" aria-label="Rides and Delivery">
+      </section>
+      <section id="panel-taxi" class="panel" aria-label="Rides and Delivery">
         <div class="panel-head">
           <p class="eyebrow">On-Demand Transport &amp; Courier</p>
           <h2>Rides &amp; Express Delivery</h2>
@@ -305,66 +293,42 @@
 
         <div id="sub-sos-plans" class="subpanel">
           <h3 class="section-label">Garage Maintenance Subscriptions</h3>
-          <p class="fine">Monthly care plans at any participating RaPid partner garage.</p>
-
-          <div class="plan-list">
-            <div class="card-box">
-              <div class="row-between">
-                <strong>Basic Care Plan</strong>
-                <span class="price-tag">15 Pi/mo</span>
-              </div>
-              <p class="fine">Fluid top-ups, tire pressure &amp; seasonal safety check.</p>
-              <button type="button" class="submit-btn plan-buy" data-plan="Basic Care Plan" data-price="15">Subscribe in Pi</button>
-            </div>
-
-            <div class="card-box featured">
-              <div class="row-between">
-                <strong>Plus Care Plan</strong>
-                <span class="price-tag">29 Pi/mo</span>
-              </div>
-              <p class="fine">Includes oil &amp; filter service, diagnostics &amp; 10% parts discount.</p>
-              <button type="button" class="pay-btn plan-buy" data-plan="Plus Care Plan" data-price="29">Subscribe in Pi</button>
-            </div>
-
-            <div class="card-box">
-              <div class="row-between">
-                <strong>Pro Fleet &amp; Priority</strong>
-                <span class="price-tag">49 Pi/mo</span>
-              </div>
-              <p class="fine">Full annual inspection, tire swap &amp; 24/7 priority SOS.</p>
-              <button type="button" class="submit-btn plan-buy" data-plan="Pro Fleet Plan" data-price="49">Subscribe in Pi</button>
-            </div>
+          <div class="card-box">
+            <div class="row-between"><strong>Basic Care Plan</strong><span class="price-tag">15 Pi/mo</span></div>
+            <p class="fine">Fluid top-ups, tire pressure &amp; seasonal safety check.</p>
+            <button type="button" class="submit-btn plan-buy" data-plan="Basic Care Plan" data-price="15">Subscribe in Pi</button>
+          </div>
+          <div class="card-box">
+            <div class="row-between"><strong>Plus Care Plan</strong><span class="price-tag">29 Pi/mo</span></div>
+            <p class="fine">Includes oil &amp; filter service, diagnostics &amp; 10% parts discount.</p>
+            <button type="button" class="pay-btn plan-buy" data-plan="Plus Care Plan" data-price="29">Subscribe in Pi</button>
+          </div>
+          <div class="card-box">
+            <div class="row-between"><strong>Pro Fleet &amp; Priority</strong><span class="price-tag">49 Pi/mo</span></div>
+            <p class="fine">Full annual inspection, tire swap &amp; 24/7 priority SOS.</p>
+            <button type="button" class="submit-btn plan-buy" data-plan="Pro Fleet Plan" data-price="49">Subscribe in Pi</button>
           </div>
 
           <h3 class="section-label">On-Demand Car Care</h3>
-          <div class="plan-list">
-            <div class="card-box">
-              <div class="row-between">
-                <strong>Full OBD Diagnostic Scan</strong>
-                <span class="price-tag">7 Pi</span>
-              </div>
-              <p class="fine">Error code readout &amp; health report.</p>
-              <button type="button" class="ghost-btn full-btn plan-buy" data-plan="OBD Diagnostic Scan" data-price="7">Book Scan (7 Pi)</button>
-            </div>
-            <div class="card-box">
-              <div class="row-between">
-                <strong>Mobile Eco Car Wash</strong>
-                <span class="price-tag">9 Pi</span>
-              </div>
-              <p class="fine">Exterior &amp; interior clean at your location.</p>
-              <button type="button" class="ghost-btn full-btn plan-buy" data-plan="Mobile Eco Car Wash" data-price="9">Book Wash (9 Pi)</button>
-            </div>
+          <div class="card-box">
+            <div class="row-between"><strong>Full OBD Diagnostic Scan</strong><span class="price-tag">7 Pi</span></div>
+            <button type="button" class="ghost-btn full-btn plan-buy" data-plan="OBD Diagnostic Scan" data-price="7">Book Scan (7 Pi)</button>
+          </div>
+          <div class="card-box">
+            <div class="row-between"><strong>Mobile Eco Car Wash</strong><span class="price-tag">9 Pi</span></div>
+            <button type="button" class="ghost-btn full-btn plan-buy" data-plan="Mobile Eco Car Wash" data-price="9">Book Wash (9 Pi)</button>
           </div>
           <p id="plan-status" class="status"></p>
         </div>
       </section>
-
       <section id="panel-miles" class="panel" aria-label="RaPid Pi Miles">
         <div class="panel-head">
           <p class="eyebrow">Pioneer Loyalty &amp; Social</p>
           <h2>RaPid Pi Miles</h2>
           <p class="lede">Earn Miles on every Pi payment, unlock public badges, and invite friends.</p>
-        </div>        <div class="miles-hero">
+        </div>
+
+        <div class="miles-hero">
           <div class="row-between">
             <div>
               <span class="meta">Your Balance</span>
@@ -372,15 +336,11 @@
             </div>
             <div id="miles-tier" class="tier-badge">Bronze · 1.0x</div>
           </div>
-          <div class="progress-track">
-            <div id="miles-bar" class="progress-fill" style="width: 33%"></div>
-          </div>
           <p id="miles-next" class="fine">Connect your Pi Wallet to sync your live Miles &amp; badges.</p>
         </div>
 
         <div class="card-box">
           <h3>Your Public Pioneer Badges</h3>
-          <p class="fine">Visible to drivers, merchants, and fellow Pioneers on RaPid.</p>
           <div id="badge-list" class="badge-grid">
             <span class="badge-pill">🏅 Early Pioneer</span>
           </div>
@@ -388,7 +348,6 @@
 
         <div class="card-box">
           <h3>Invite Pioneers &amp; Earn +250 Miles</h3>
-          <p class="fine">Both you and your invited friend receive <strong>+250 Pi Miles</strong> when they enter your Pi username.</p>
           <div class="row">
             <input id="my-ref-code" type="text" readonly value="Connect wallet to get code">
             <button id="copy-ref-btn" class="ghost-btn" type="button">Copy</button>
@@ -404,19 +363,11 @@
         <h3 class="section-label">Redeem Pi Miles Vouchers</h3>
         <div class="plan-list">
           <div class="card-box">
-            <div class="row-between">
-              <strong>2 Pi Taxi &amp; Delivery Voucher</strong>
-              <span class="price-tag">500 Miles</span>
-            </div>
-            <p class="fine">Instant discount code for your next booking.</p>
+            <div class="row-between"><strong>2 Pi Taxi &amp; Delivery Voucher</strong><span class="price-tag">500 Miles</span></div>
             <button type="button" class="ghost-btn full-btn redeem-btn" data-cost="500" data-reward="2 Pi Ride Voucher">Redeem Voucher</button>
           </div>
           <div class="card-box">
-            <div class="row-between">
-              <strong>Free Priority SOS Upgrade</strong>
-              <span class="price-tag">800 Miles</span>
-            </div>
-            <p class="fine">Jump to the front of the dispatch queue.</p>
+            <div class="row-between"><strong>Free Priority SOS Upgrade</strong><span class="price-tag">800 Miles</span></div>
             <button type="button" class="ghost-btn full-btn redeem-btn" data-cost="800" data-reward="Priority SOS Pass">Redeem Pass</button>
           </div>
         </div>
@@ -433,22 +384,10 @@
     </footer>
 
     <nav class="tabbar" role="tablist" aria-label="Main navigation">
-      <button type="button" class="tab active" data-tab="radar" role="tab" aria-selected="true">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/></svg>
-        <span>Radar</span>
-      </button>
-      <button type="button" class="tab" data-tab="taxi" role="tab" aria-selected="false">
-        <svg viewBox="0 0 24 24"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16M4 16h16v3H4z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>
-        <span>Rides</span>
-      </button>
-      <button type="button" class="tab" data-tab="sos" role="tab" aria-selected="false">
-        <svg viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"/><path d="M12 8v4m0 4h.01"/></svg>
-        <span>SOS &amp; Care</span>
-      </button>
-      <button type="button" class="tab" data-tab="miles" role="tab" aria-selected="false">
-        <svg viewBox="0 0 24 24"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.7 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>
-        <span>Pi Miles</span>
-      </button>
+      <button type="button" class="tab active" data-tab="radar" role="tab" aria-selected="true"><span>Radar</span></button>
+      <button type="button" class="tab" data-tab="taxi" role="tab" aria-selected="false"><span>Rides</span></button>
+      <button type="button" class="tab" data-tab="sos" role="tab" aria-selected="false"><span>SOS &amp; Care</span></button>
+      <button type="button" class="tab" data-tab="miles" role="tab" aria-selected="false"><span>Pi Miles</span></button>
     </nav>
   </div>
 
@@ -461,7 +400,6 @@
   </dialog>
 
   <div id="toasts" aria-live="polite"></div>
-
   <script src="https://unpkg.com" crossorigin=""></script>
   <script src="/js/app.js"></script>
 </body>
