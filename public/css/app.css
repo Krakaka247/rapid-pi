@@ -467,3 +467,5 @@ input:focus, select:focus, textarea:focus {
 .switch input:checked + .slider { background: #22f0ff; }
 .switch input:checked + .slider::before { transform: translateX(20px); background: #0b0c12; }
 .radar-sweep { display: none; }
+.topbar { padding-top: 14px !important; align-items: center; overflow: visible; }
+.logo { font-family: "Orbitron", sans-serif !important; line-height: 1.25 !important; }
