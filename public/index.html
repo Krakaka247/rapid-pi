@@ -38,802 +38,6 @@
     </p>
 
     <main>
-      <!-- TAB 1: RADAR -->
-      <section id="panel-radar" class="panel active" aria-label="Live Radar">
-        <div class="panel-head">
-          <p class="eyebrow">Live Pi Ecosystem Map</p>
-          <h2>Nearby Services &amp; Pioneers</h2>
-          <p class="lede">Find Pi-accepting businesses, spot nearby Pioneers, or register your service.</p>
-        </div>
-
-        <div class="subtabs" role="tablist">
-          <button type="button" class="subtab active" data-sub="radar-map">Live Map &amp; List</button>
-          <button type="button" class="subtab" data-sub="radar-social">Pioneer Radar &amp; Alerts</button>
-          <button type="button" class="subtab" data-sub="radar-join">Join as Partner / Driver</button>
-        </div>
-
-        <!-- Subtab 1A: Map & Nearby -->
-        <div id="sub-radar-map" class="subpanel active">
-          <div class="filters" role="group" aria-label="Category filters">
-            <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="chip" data-filter="garage" aria-pressed="false">Garages</button>
-            <button type="button" class="chip" data-filter="tires" aria-pressed="false">Tires</button>
-            <button type="button" class="chip" data-filter="parts" aria-pressed="false">Auto Parts</button>
-            <button type="button" class="chip" data-filter="food" aria-pressed="false">Food &amp; Takeaway</button>
-            <button type="button" class="chip" data-filter="supermarket" aria-pressed="false">Supermarkets</button>
-            <button type="button" class="chip" data-filter="carwash" aria-pressed="false">Car Wash</button>
-            <button type="button" class="chip" data-filter="ev" aria-pressed="false">EV Charge</button>
-            <button type="button" class="chip" data-filter="rental" aria-pressed="false">Car Share</button>
-          </div>
-
-          <div class="map-wrap">
-            <div id="map"></div>
-            <button id="recenter" class="map-btn" type="button">Center GPS</button>
-          </div>
-          <p id="gps-radar" class="gps-line">Locating GPS…</p>
-
-          <h3 class="section-label">Closest Pi Partners</h3>
-          <div id="biz-list" class="biz-list"></div>
-        </div>
-
-        <!-- Subtab 1B: Waze-style Pioneer Radar & Road Alerts -->
-        <div id="sub-radar-social" class="subpanel">
-          <div class="card-box">
-            <div class="row-between">
-              <div>
-                <h3>Pioneer Presence (Opt-In)</h3>
-                <p class="fine">Off by default (Ghost Mode). When enabled, your pin uses a ~180m privacy offset.</p>
-              </div>
-              <label class="switch">
-                <input id="presence-toggle" type="checkbox">
-                <span class="slider"></span>
-              </label>
-            </div>
-            <label for="presence-status">Your Status Note (optional)</label>
-            <div class="row">
-              <input id="presence-status" type="text" maxlength="40" placeholder="e.g. Cruising, Charging EV, Coffee break">
-              <button id="presence-save" class="ghost-btn" type="button">Update</button>
-            </div>
-            <p id="presence-info" class="status"></p>
-          </div>
-
-          <div class="card-box">
-            <h3>Post Live Road Alert (+10 Pi Miles)</h3>
-            <p class="fine">Help fellow Pioneers avoid hazards or find cheap fuel/chargers.</p>
-            <label for="alert-kind">Alert Type</label>
-            <select id="alert-kind">
-              <option value="Traffic / Accident">Traffic / Accident</option>
-              <option value="Road Hazard">Road Hazard / Weather</option>
-              <option value="Speed Trap">Speed Camera / Police</option>
-              <option value="EV Charger Free">Available EV Charger</option>
-              <option value="Cheap Fuel">Low Fuel Price</option>
-            </select>
-            <label for="alert-note">Short Note</label>
-            <input id="alert-note" type="text" maxlength="80" placeholder="e.g. Lane closed near exit 4">
-            <button id="post-alert-btn" class="submit-btn" type="button">Share Alert on Radar</button>
-          </div>
-
-          <h3 class="section-label">Visible Pioneers &amp; Live Alerts Nearby</h3>
-          <div id="social-list" class="biz-list"></div>
-        </div>
-
-        <!-- Subtab 1C: Join as Partner or Driver -->
-        <div id="sub-radar-join" class="subpanel">
-          <form id="register-form" class="card-box">
-            <h3>Register a Business or Merchant</h3>
-            <p class="fine">Pin your garage, restaurant, shop, or charging point on RaPid.</p>
-            <label for="biz-name">Business Name</label>
-            <input id="biz-name" type="text" required placeholder="e.g. Apex Auto &amp; EV Hub">
-            <label for="biz-category">Category</label>
-            <select id="biz-category" required>
-              <option value="garage">Garage / Repair</option>
-              <option value="tires">Tire Center</option>
-              <option value="parts">Auto Parts Store</option>
-              <option value="food">Food &amp; Takeaway</option>
-              <option value="supermarket">Supermarket / Grocery</option>
-              <option value="carwash">Car Wash &amp; Detailing</option>
-              <option value="ev">EV Charging Station</option>
-              <option value="rental">P2P Car / Scooter Share</option>
-            </select>
-            <label for="biz-address">Street &amp; City</label>
-            <input id="biz-address" type="text" placeholder="Main Street 12, Amsterdam">
-            <label for="biz-pi">Pi Username (for verification badge)</label>
-            <input id="biz-pi" type="text" placeholder="@yourpiusername">
-            <label for="biz-note">Services &amp; Opening Hours</label>
-            <textarea id="biz-note" placeholder="Accepts Pi for parts, diagnostics, or takeaway orders."></textarea>
-            <p id="register-gps" class="fine">Waiting for GPS to place your business pin…</p>
-            <button id="register-btn" class="submit-btn" type="submit">Pin Business on Radar</button>
-          </form>
-
-          <form id="driver-form" class="card-box">
-            <h3>Sign Up as Driver or Courier</h3>
-            <p class="fine">Earn Pi directly for taxi rides, food delivery, and urgent parcels.</p>
-            <label for="drv-name">Full Name or Display Name</label>
-            <input id="drv-name" type="text" required placeholder="e.g. Alex Mercer">
-            <label for="drv-pi">Verified Pi Username</label>
-            <input id="drv-pi" type="text" required placeholder="@driverusername">
-            <label for="drv-vehicle">Vehicle Type</label>
-            <select id="drv-vehicle">
-              <option value="Sedan / Standard Car">Sedan / Standard Car</option>
-              <option value="Comfort / XL Van">Comfort / XL Van</option>
-              <option value="Electric Vehicle (EV)">Electric Vehicle (EV)</option>
-              <option value="Scooter / Motorbike">Scooter / Motorbike</option>
-              <option value="E-Bike / Cargo Bike">E-Bike / Cargo Bike</option>
-            </select>
-            <label for="drv-role">Primary Service</label>
-            <select id="drv-role">
-              <option value="Taxi &amp; Delivery">All-Round (Taxi &amp; Delivery)</option>
-              <option value="Taxi Rides Only">Taxi Rides Only</option>
-              <option value="Food &amp; Grocery Delivery">Food &amp; Grocery Delivery</option>
-              <option value="Urgent Parts Courier">Urgent Parts &amp; Merchant Courier</option>
-            </select>
-            <label for="drv-city">Operating City / Region</label>
-            <input id="drv-city" type="text" placeholder="e.g. Rotterdam / Zaltbommel">
-            <button id="driver-btn" class="submit-btn" type="submit">Register as Verified Driver</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- TAB 2: RIDES & DELIVERY -->
-      <section id="panel-taxi" class="panel" aria-label="Rides and Delivery">
-        <div class="panel-head">
-          <p class="eyebrow">On-Demand Transport &amp; Courier</p>
-          <h2>Rides &amp; Express Delivery</h2>
-Wees voorzichtig met code.
-Book a taxi, order food/grocery delivery, or dispatch a merchant parcel in Pi.
-Taxi Ride
-Food Delivery
-Supermarket
-Urgent Parcel
-Airport
-B2B Dispatch
-Pickup / Store Address
-Use GPS
-Drop-off Destination
-Vehicle Class
-Standard (1.0x)
-Green EV (1.1x)
-Comfort / XL (1.35x)
-
-
-When
-Now (Immediate)
-In 15 minutes
-In 30 minutes
-In 1 hour
-
-
-Estimated Pi Total
-— Pi
-Enter both addresses to calculate distance and fare.
-Confirm & Pay with Pi
-Rate & Tip Your Driver in Pi
-Reward great service directly in Pi and boost your Pi Miles.
-★
-★
-★
-★
-★
-Driver Pi Username (optional)
-1 Pi
-2 Pi
-5 Pi
-10 Pi
-
-Send Rating & Tip in Pi
-24/7 Rescue & Vehicle Care
-SOS & Maintenance Plans
-Instant roadside help at your live GPS pin, or subscribe to a garage care plan.
-24/7 Emergency SOS
-Maintenance & Care
-Flat Tire
-Mobile tire repair or swap
-8 Pi
-
-
-Dead Battery
-Jumpstart & battery check
-6 Pi
-
-
-Towing Service
-Flatbed recovery to garage
-25 Pi
-
-
-Urgent Part
-Express parts courier
-12 Pi
-
-
-Fuel / EV Boost
-Emergency fuel or mobile charge
-10 Pi
-
-
-Lockout Help
-Safe vehicle entry assistance
-9 Pi
-
-Live Dispatch GPS
-Acquiring GPS coordinates…
-Request SOS & Pay with Pi
-In life-threatening accidents or medical emergencies, always call local emergency services first.
-Garage Maintenance Subscriptions
-Monthly care plans at any participating RaPid partner garage.
-Basic Care Plan
-Fluid top-ups, tire pressure & seasonal safety check.
-15 Pi/mo
-
-
-
-Plus Care Plan
-Includes oil & filter service, diagnostics & 10% parts discount.
-29 Pi/mo
-
-
-
-Pro Fleet & Priority
-Full annual inspection, tire swap & 24/7 priority SOS.
-49 Pi/mo
-
-
-On-Demand Car Care
-Single-visit services paid instantly in Pi.
-Full OBD Diagnostic Scan
-Error code readout & health report.
-7 Pi
-
-
-
-Mobile Eco Car Wash
-Exterior & interior clean at your location.
-9 Pi
-
-Pioneer Loyalty & Social
-RaPid Pi Miles
-Earn Miles on every Pi payment, unlock public badges, and invite friends.
-Your Balance
-250 Miles
-
-Bronze · 1.0x
-Your Public Pioneer Badges
-Visible to drivers, merchants, and fellow Pioneers on RaPid.
-🏅 Early Pioneer
-
-Invite Pioneers & Earn +250 Miles
-Both you and your invited friend receive +250 Pi Miles when they enter your Pi username.
-Copy
-Invited by someone? Enter their Pi username:
-Claim
-Redeem Pi Miles Vouchers
-
-
-
-2 Pi Taxi & Delivery Voucher
-Instant discount code for your next booking.
-500 Miles
-
-
-
-Free Priority SOS Upgrade
-Jump to the front of the dispatch queue.
-800 Miles
-
-
-Recent Miles Activity
-
-Privacy Policy
-·
-Terms of Service
-Radar
-
-
-
-Rides
-
-
-
-SOS & Care
-
-
-
-Pi Miles
-
-
-Legal
-Close
-
-
-
-<FollowUp>
-Typ even **"volgende"** zodra je `public/index.html` hebt gekopieerd, dan stuur ik direct de volledige code van **`public/css/app.css`** (haarscherp, zonder wazigheid) en **`public/js/app.js`**!
-</FollowUp>
-AI-reacties kunnen fouten bevatten. Meer informatie
-
-<!-- TAB 2: RIDES & DELIVERY -->
-      <section id="panel-taxi" class="panel" aria-label="Rides and Delivery">
-        <div class="panel-head">
-          <p class="eyebrow">On-Demand Transport &amp; Courier</p>
-          <h2>Rides &amp; Express Delivery</h2>
-Wees voorzichtig met code.
-Book a taxi, order food/grocery delivery, or dispatch a merchant parcel in Pi.
-Taxi Ride
-Food Delivery??? hoort dit zo>
-
-Nee, dat hoort absoluut niet zo! Heel scherp dat je dat zag — er zat halverwege een foutje met de codeblok-aanhalingstekens (```), waardoor het tweede deel van index.html als gewone tekst in plaats van echte HTML werd weergegeven (en er "Wees voorzichtig met code." tussendoor stond).
-Goed dat je niet zomaar hebt gekopieerd! Hieronder staat nu het volledige, ononderbroken en 100% geldige public/index.html in één enkel schoon HTML-codeblok van <!doctype html> tot </html>.
-Kopieer en plak dit volledige blok in jouw public/index.html:
-html
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>RaPid Pi — Mobility, Delivery &amp; Roadside Super App</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com" crossorigin="">
-  <link rel="stylesheet" href="/css/app.css">
-  <script src="https://minepi.com"></script>
-  <script>
-    if (window.Pi && typeof Pi.init === "function") {
-      Pi.init({ version: "2.0", sandbox: false });
-    }
-  </script>
-</head>
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
-          <circle cx="20" cy="20" r="17" fill="none" stroke="#22f0ff" stroke-width="2.5"/>
-          <path d="M13 26V14h8a4.5 4.5 0 0 1 0 9h-8m6 0 6 5" fill="none" stroke="#f5c542" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div>
-          <h1 class="logo">RAPID <span>PI</span></h1>
-          <p class="tagline">Mobility, Delivery &amp; Roadside · Powered by Pi</p>
-        </div>
-      </div>
-      <button id="connect-btn" class="wallet-btn" type="button">Connect Pi Wallet</button>
-      <span id="wallet-status" class="sr-only" aria-live="polite"></span>
-    </header>
-
-    <p id="config-banner" class="banner" hidden>
-      Server API key not configured yet — running in preview mode.
-    </p>
-
-    <main>
-      <!-- TAB 1: RADAR -->
-      <section id="panel-radar" class="panel active" aria-label="Live Radar">
-        <div class="panel-head">
-          <p class="eyebrow">Live Pi Ecosystem Map</p>
-          <h2>Nearby Services &amp; Pioneers</h2>
-          <p class="lede">Find Pi-accepting businesses, spot nearby Pioneers, or register your service.</p>
-        </div>
-
-        <div class="subtabs" role="tablist">
-          <button type="button" class="subtab active" data-sub="radar-map">Live Map &amp; List</button>
-          <button type="button" class="subtab" data-sub="radar-social">Pioneer Radar &amp; Alerts</button>
-          <button type="button" class="subtab" data-sub="radar-join">Join as Partner / Driver</button>
-        </div>
-
-        <!-- Subtab 1A: Map & Nearby -->
-        <div id="sub-radar-map" class="subpanel active">
-          <div class="filters" role="group" aria-label="Category filters">
-            <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="chip" data-filter="garage" aria-pressed="false">Garages</button>
-            <button type="button" class="chip" data-filter="tires" aria-pressed="false">Tires</button>
-            <button type="button" class="chip" data-filter="parts" aria-pressed="false">Auto Parts</button>
-            <button type="button" class="chip" data-filter="food" aria-pressed="false">Food &amp; Takeaway</button>
-            <button type="button" class="chip" data-filter="supermarket" aria-pressed="false">Supermarkets</button>
-            <button type="button" class="chip" data-filter="carwash" aria-pressed="false">Car Wash</button>
-            <button type="button" class="chip" data-filter="ev" aria-pressed="false">EV Charge</button>
-            <button type="button" class="chip" data-filter="rental" aria-pressed="false">Car Share</button>
-          </div>
-
-          <div class="map-wrap">
-            <div id="map"></div>
-            <button id="recenter" class="map-btn" type="button">Center GPS</button>
-          </div>
-          <p id="gps-radar" class="gps-line">Locating GPS…</p>
-
-          <h3 class="section-label">Closest Pi Partners</h3>
-          <div id="biz-list" class="biz-list"></div>
-        </div>
-
-        <!-- Subtab 1B: Waze-style Pioneer Radar & Road Alerts -->
-        <div id="sub-radar-social" class="subpanel">
-          <div class="card-box">
-            <div class="row-between">
-              <div>
-                <h3>Pioneer Presence (Opt-In)</h3>
-                <p class="fine">Off by default (Ghost Mode). When enabled, your pin uses a ~180m privacy offset.</p>
-              </div>
-              <label class="switch">
-                <input id="presence-toggle" type="checkbox">
-                <span class="slider"></span>
-              </label>
-            </div>
-            <label for="presence-status">Your Status Note (optional)</label>
-            <div class="row">
-              <input id="presence-status" type="text" maxlength="40" placeholder="e.g. Cruising, Charging EV, Coffee break">
-              <button id="presence-save" class="ghost-btn" type="button">Update</button>
-            </div>
-            <p id="presence-info" class="status"></p>
-          </div>
-
-          <div class="card-box">
-            <h3>Post Live Road Alert (+10 Pi Miles)</h3>
-            <p class="fine">Help fellow Pioneers avoid hazards or find cheap fuel/chargers.</p>
-            <label for="alert-kind">Alert Type</label>
-            <select id="alert-kind">
-              <option value="Traffic / Accident">Traffic / Accident</option>
-              <option value="Road Hazard">Road Hazard / Weather</option>
-              <option value="Speed Trap">Speed Camera / Police</option>
-              <option value="EV Charger Free">Available EV Charger</option>
-              <option value="Cheap Fuel">Low Fuel Price</option>
-            </select>
-            <label for="alert-note">Short Note</label>
-            <input id="alert-note" type="text" maxlength="80" placeholder="e.g. Lane closed near exit 4">
-            <button id="post-alert-btn" class="submit-btn" type="button">Share Alert on Radar</button>
-          </div>
-
-          <h3 class="section-label">Visible Pioneers &amp; Live Alerts Nearby</h3>
-          <div id="social-list" class="biz-list"></div>
-        </div>
-
-        <!-- Subtab 1C: Join as Partner or Driver -->
-        <div id="sub-radar-join" class="subpanel">
-          <form id="register-form" class="card-box">
-            <h3>Register a Business or Merchant</h3>
-            <p class="fine">Pin your garage, restaurant, shop, or charging point on RaPid.</p>
-            <label for="biz-name">Business Name</label>
-            <input id="biz-name" type="text" required placeholder="e.g. Apex Auto &amp; EV Hub">
-            <label for="biz-category">Category</label>
-            <select id="biz-category" required>
-              <option value="garage">Garage / Repair</option>
-              <option value="tires">Tire Center</option>
-              <option value="parts">Auto Parts Store</option>
-              <option value="food">Food &amp; Takeaway</option>
-              <option value="supermarket">Supermarket / Grocery</option>
-              <option value="carwash">Car Wash &amp; Detailing</option>
-              <option value="ev">EV Charging Station</option>
-              <option value="rental">P2P Car / Scooter Share</option>
-            </select>
-            <label for="biz-address">Street &amp; City</label>
-            <input id="biz-address" type="text" placeholder="Main Street 12, Amsterdam">
-            <label for="biz-pi">Pi Username (for verification badge)</label>
-            <input id="biz-pi" type="text" placeholder="@yourpiusername">
-            <label for="biz-note">Services &amp; Opening Hours</label>
-            <textarea id="biz-note" placeholder="Accepts Pi for parts, diagnostics, or takeaway orders."></textarea>
-            <p id="register-gps" class="fine">Waiting for GPS to place your business pin…</p>
-            <button id="register-btn" class="submit-btn" type="submit">Pin Business on Radar</button>
-          </form>
-
-          <form id="driver-form" class="card-box">
-            <h3>Sign Up as Driver or Courier</h3>
-            <p class="fine">Earn Pi directly for taxi rides, food delivery, and urgent parcels.</p>
-            <label for="drv-name">Full Name or Display Name</label>
-            <input id="drv-name" type="text" required placeholder="e.g. Alex Mercer">
-            <label for="drv-pi">Verified Pi Username</label>
-            <input id="drv-pi" type="text" required placeholder="@driverusername">
-            <label for="drv-vehicle">Vehicle Type</label>
-            <select id="drv-vehicle">
-              <option value="Sedan / Standard Car">Sedan / Standard Car</option>
-              <option value="Comfort / XL Van">Comfort / XL Van</option>
-              <option value="Electric Vehicle (EV)">Electric Vehicle (EV)</option>
-              <option value="Scooter / Motorbike">Scooter / Motorbike</option>
-              <option value="E-Bike / Cargo Bike">E-Bike / Cargo Bike</option>
-            </select>
-            <label for="drv-role">Primary Service</label>
-            <select id="drv-role">
-              <option value="Taxi &amp; Delivery">All-Round (Taxi &amp; Delivery)</option>
-              <option value="Taxi Rides Only">Taxi Rides Only</option>
-              <option value="Food &amp; Grocery Delivery">Food &amp; Grocery Delivery</option>
-              <option value="Urgent Parts Courier">Urgent Parts &amp; Merchant Courier</option>
-            </select>
-            <label for="drv-city">Operating City / Region</label>
-            <input id="drv-city" type="text" placeholder="e.g. Rotterdam / Zaltbommel">
-            <button id="driver-btn" class="submit-btn" type="submit">Register as Verified Driver</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- TAB 2: RIDES & DELIVERY -->
-      <section id="panel-taxi" class="panel" aria-label="Rides and Delivery">
-        <div class="panel-head">
-          <p class="eyebrow">On-Demand Transport &amp; Courier</p>
-          <h2>Rides &amp; Express Delivery</h2>
-Wees voorzichtig met code.
-Book a taxi, order food/grocery delivery, or dispatch a merchant parcel in Pi.
-Taxi Ride
-Food Delivery
-Supermarket
-Urgent Parcel
-Airport
-B2B Dispatch
-Pickup / Store Address
-Use GPS
-Drop-off Destination
-Vehicle Class
-Standard (1.0x)
-Green EV (1.1x)
-Comfort / XL (1.35x)
-
-
-When
-Now (Immediate)
-In 15 minutes
-In 30 minutes
-In 1 hour
-
-
-Estimated Pi Total
-— Pi
-Enter both addresses to calculate distance and fare.
-Confirm & Pay with Pi
-Rate & Tip Your Driver in Pi
-Reward great service directly in Pi and boost your Pi Miles.
-★
-★
-★
-★
-★
-Driver Pi Username (optional)
-1 Pi
-2 Pi
-5 Pi
-10 Pi
-
-Send Rating & Tip in Pi
-24/7 Rescue & Vehicle Care
-SOS & Maintenance Plans
-Instant roadside help at your live GPS pin, or subscribe to a garage care plan.
-24/7 Emergency SOS
-Maintenance & Care
-Flat Tire
-Mobile tire repair or swap
-8 Pi
-
-
-Dead Battery
-Jumpstart & battery check
-6 Pi
-
-
-Towing Service
-Flatbed recovery to garage
-25 Pi
-
-
-Urgent Part
-Express parts courier
-12 Pi
-
-
-Fuel / EV Boost
-Emergency fuel or mobile charge
-10 Pi
-
-
-Lockout Help
-Safe vehicle entry assistance
-9 Pi
-
-Live Dispatch GPS
-Acquiring GPS coordinates…
-Request SOS & Pay with Pi
-In life-threatening accidents or medical emergencies, always call local emergency services first.
-Garage Maintenance Subscriptions
-Monthly care plans at any participating RaPid partner garage.
-Basic Care Plan
-15 Pi/mo
-Fluid top-ups, tire pressure & seasonal safety check.
-Subscribe in Pi
-Plus Care Plan
-29 Pi/mo
-Includes oil & filter service, diagnostics & 10% parts discount.
-Subscribe in Pi
-Pro Fleet & Priority
-49 Pi/mo
-Full annual inspection, tire swap & 24/7 priority SOS.
-Subscribe in Pi
-
-On-Demand Car Care
-
-
-
-Full OBD Diagnostic Scan
-7 Pi
-Error code readout & health report.
-Book Scan (7 Pi)
-
-
-
-Mobile Eco Car Wash
-9 Pi
-Exterior & interior clean at your location.
-Book Wash (9 Pi)
-
-Pioneer Loyalty & Social
-RaPid Pi Miles
-Earn Miles on every Pi payment, unlock public badges, and invite friends.
-Your Balance
-250 Miles
-
-Bronze · 1.0x
-
-
-
-Connect your Pi Wallet to sync your live Miles & badges.
-Your Public Pioneer Badges
-Visible to drivers, merchants, and fellow Pioneers on RaPid.
-🏅 Early Pioneer
-
-Invite Pioneers & Earn +250 Miles
-Both you and your invited friend receive +250 Pi Miles when they enter your Pi username.
-Copy
-Invited by someone? Enter their Pi username:
-Claim
-Redeem Pi Miles Vouchers
-
-
-
-2 Pi Taxi & Delivery Voucher
-500 Miles
-Instant discount code for your next booking.
-Redeem Voucher
-
-
-
-Free Priority SOS Upgrade
-800 Miles
-Jump to the front of the dispatch queue.
-Redeem Pass
-
-Recent Miles Activity
-
-Privacy Policy
-·
-Terms of Service
-Radar
-
-
-
-Rides
-
-
-
-SOS & Care
-
-
-
-Pi Miles
-
-
-Legal
-Close
-
-
-
-*(Opmerking voor je eigen server.js: check ook even de twee externe URL's in `server.js` regels 64 en 89 — daar moeten `https://api.minepi.com/v2${endpoint}` en `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}` staan, zodat de linkjes volledig zijn!)*
-
-<FollowUp>
-Typ even **"door naar css"** zodra je `public/index.html` hebt opgeslagen, dan geef ik je direct het volgende schone bestand (**`public/css/app.css`**) in één ononderbroken codeblok!
-</FollowUp>
-AI-reacties kunnen fouten bevatten. Meer informatie
-
-kun je aub een soort omschrijving geven wat je wilt gaan programeren of de taal ervoor geven... zodat ik dit met chatgpt kan proberen of iemand anderes.
-
-Hier is een complete, kant-en-klare ontwikkelopdracht (Technical Specification & Prompt) in het Engels die je direct 1-op-1 kunt kopiëren en plakken in ChatGPT, Claude, Cursor of aan een programmeur kunt geven.
-Alles wat we samen hebben bedacht — de 4 tabbladen, alle diensten, de Waze-stijl opt-in Pioneer Radar, medailles, referral-bonussen, Pi SDK Mainnet-betalingen, haarscherpe hoog-contrast vormgeving én de juridische pagina's — staat er glashelder in beschreven.
-
-Kopieer onderstaande tekst (in het Engels) voor je programmeur of AI-assistent:
-
-text
-PROJECT BRIEF: UPGRADE "RAPID PI" INTO A PI NETWORK MAINNET SUPER APP
-
-1. TECH STACK & ARCHITECTURE
-- Backend: Node.js + Express (server.js) with lightweight JSON persistence (data/rapid-store.json) so no external database setup is needed.
-- Frontend: Vanilla HTML5 (public/index.html), modern high-contrast CSS3 (public/css/app.css), and modular Vanilla JavaScript (public/js/app.js) with Leaflet.js + OpenStreetMap for live maps.
-- Pi Network Integration: Official Pi SDK v2.0 configured for Mainnet (Pi.init({ version: "2.0", sandbox: false })), supporting Pi.authenticate(["username", "payments"]) and Pi.createPayment with server-side /api/payments/approve and /api/payments/complete endpoints using PI_API_KEY.
-- Language Rule: All UI labels, buttons, statuses, alerts, and legal pages inside the app MUST be written in clear, natural English.
-
-2. UI / UX DESIGN DIRECTION (CRISP & HIGH-CONTRAST)
-- Fix the previous "blurry/glowy" look: Replace semi-transparent/glassy backgrounds and spinning radar sweeps with crisp, solid dark-mode surfaces (#0b0c12 background, #131520 solid cards, 1px solid #262a3d borders) and high-contrast typography (Outfit + Orbitron).
-- Color Coding: Cyan (#22f0ff) for navigation/radar, Purple (#b026ff) for partner/social accents, and Gold (#f5c542) strictly for Pi prices, payment buttons, and Pi Miles rewards.
-- Navigation: A clean 4-tab bottom navigation bar on mobile (max-width 480px centered container) plus internal sub-tabs inside panels so screens never feel cluttered.
-
-3. CORE FEATURES ACROSS 4 TABS
-
-TAB 1: RADAR (Live Map, Social Pioneer Radar & Onboarding)
-- Sub-tab 1A — Live Map & Nearby Services:
-  * Interactive Leaflet map with category filter chips: All, Garages, Tire Centers, Auto Parts, Food & Takeaway, Supermarkets, Car Wash & Detailing, EV Charging, and P2P Car/Scooter Share.
-  * Live GPS tracking, "Center GPS" button, distance calculation (Haversine), "Accepts Pi" badges, and demo pins around the user's live GPS when no local database entries exist yet.
-- Sub-tab 1B — Waze-Style Pioneer Radar & Live Road Alerts (Privacy-First):
-  * Strict Opt-In Toggle ("Pioneer Presence"): OFF by default (Ghost Mode). When enabled, shares the Pioneer's @username, public badges, and short status note on the map using a privacy-rounded coordinate offset (~180m) so exact home addresses are never exposed.
-  * Live Road Alerts: Pioneers can report Traffic/Accidents, Road Hazards, Speed Cameras, Free EV Chargers, or Cheap Fuel on the map and earn +10 RaPid Pi Miles.
-- Sub-tab 1C — Join as Partner or Driver:
-  * Business Registration Form: Register a garage, shop, restaurant, supermarket, EV charger, or rental point with live GPS coordinates and Pi username (earns "Verified Partner" badge).
-  * Driver & Courier Sign-Up Form: Register as a taxi driver or delivery courier (Car, XL Van, EV, Scooter, E-Bike) with verified Pi username (earns "Verified Driver" badge).
-
-TAB 2: RIDES & EXPRESS DELIVERY (Mobility, Courier & Tipping)
-- Service Mode Selector: Taxi Ride, Food & Takeaway Delivery, Supermarket & Grocery, Urgent Parcel, Airport Transfer, and B2B Merchant Dispatch.
-- Booking Controls: Pickup address (with 1-tap "Use GPS" button), Drop-off destination, Vehicle Class (Standard 1.0x, Green EV 1.1x, Comfort/XL 1.35x), and Scheduled Time (Now, +15m, +30m, +1h).
-- Live Pi Fare Quote (/api/taxi/quote): Calculates route distance, estimated duration, and upfront Pi price, followed by 1-tap "Confirm & Pay with Pi".
-- Post-Ride Rate & Tip in Pi: 1-to-5 star driver rating + instant Pi tip buttons (1 Pi, 2 Pi, 5 Pi, 10 Pi) paid via Pi SDK directly in Pi.
-
-TAB 3: SOS & CARE (24/7 Roadside Rescue & Maintenance Plans)
-- Sub-tab 3A — 24/7 Emergency SOS Dispatch:
-  * Fixed-price Pi rescue cards with live GPS dispatch: Flat Tire (8 Pi), Dead Battery (6 Pi), Towing Service (25 Pi), Urgent Part Delivery (12 Pi), Fuel / EV Boost (10 Pi), and Lockout Help (9 Pi). Includes emergency services safety disclaimer.
-- Sub-tab 3B — Garage Maintenance Subscriptions & Car Care:
-  * Monthly care subscriptions paid in Pi: Basic Care (15 Pi/mo), Plus Care (29 Pi/mo), and Pro Fleet & Priority (49 Pi/mo).
-  * Single-visit On-Demand Car Care: Full OBD Diagnostic Scan (7 Pi) and Mobile Eco Car Wash (9 Pi).
-
-TAB 4: PI MILES (Loyalty, Public Badges & Referral Incentives)
-- Automatic Miles on Every Pi Payment: Users earn RaPid Pi Miles on every completed Pi transaction, progressing through Bronze (1.0x), Silver (1.25x), Gold (1.5x), and Platinum (2.0x) tiers.
-- Public Pioneer Badges: Unlockable badges displayed publicly on profiles, radar pins, and reviews (e.g., "Early Pioneer", "Verified Partner", "Verified Driver", "Road Hero", "Community Builder", "Pi Whale").
-- Dual-Sided Referral System: Shareable @username invite link/code. When a new Pioneer enters an inviter's @username, BOTH receive +250 Pi Miles.
-- Redeemable Vouchers & Activity Log: Exchange Pi Miles for ride/delivery discount vouchers or priority SOS passes, plus a recent Miles history log.
-
-4. LEGAL & COMPLIANCE PAGES (ENGLISH)
-- Update public/legal/terms.html (/terms) and public/legal/privacy.html (/privacy) to clearly cover: RaPid's role as a peer-to-peer marketplace, irreversible Pi Mainnet transactions, independent driver/merchant licensing & insurance responsibility, SOS emergency disclaimer, and opt-in Ghost Mode privacy protections.
-Wees voorzichtig met code.
-
-Handige tip voor als je dit in ChatGPT plakt:
-
-Vraag ChatGPT om de bestanden één voor één per bericht te genereren (dus eerst server.js, dan public/index.html, dan public/css/app.css, dan public/js/app.js en tenslotte terms.html + privacy.html), zodat er niets halverwege wordt afgekapt.
-Wil je dat ik ook nog even de nieuwe YouTube-video-beschrijving, video-script (wat je moet filmen) en de Pi Developer Portal app-beschrijving in het Engels voor je uitschrijf zodat je die ook direct klaar hebt liggen?
-AI-reacties kunnen fouten bevatten. Meer informatie
-
-waarom kan jij me niet helpen!!!!!
-
-Het spijt me dat het zo moeizaam liep en je het gevoel kreeg dat ik je niet kon helpen — dat was absoluut niet de bedoeling. Ik kan en wil je wel degelijk volledig helpen!
-Het ging mis omdat ik te grote stukken code tegelijk probeerde te sturen, waardoor de opmaak en codeblokken kapot gingen. Als we het strikt één klein, compleet bestand per bericht doen, gaat het wél 100% foutloos.
-Je hebt server.js, terms.html en privacy.html al gehad. Hieronder geef ik je nu uitsluitend het volledige, gecontroleerde public/index.html — zonder iets eromheen, zodat niets kan afbreken:
-html
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>RaPid Pi — Mobility, Delivery &amp; Roadside Super App</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com" crossorigin="">
-  <link rel="stylesheet" href="/css/app.css">
-  <script src="https://minepi.com"></script>
-  <script>
-    if (window.Pi && typeof Pi.init === "function") {
-      Pi.init({ version: "2.0", sandbox: false });
-    }
-  </script>
-</head>
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
-          <circle cx="20" cy="20" r="17" fill="none" stroke="#22f0ff" stroke-width="2.5"/>
-          <path d="M13 26V14h8a4.5 4.5 0 0 1 0 9h-8m6 0 6 5" fill="none" stroke="#f5c542" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div>
-          <h1 class="logo">RAPID <span>PI</span></h1>
-          <p class="tagline">Mobility, Delivery &amp; Roadside · Powered by Pi</p>
-        </div>
-      </div>
-      <button id="connect-btn" class="wallet-btn" type="button">Connect Pi Wallet</button>
-      <span id="wallet-status" class="sr-only" aria-live="polite"></span>
-    </header>
-
-    <p id="config-banner" class="banner" hidden>
-      Server API key not configured yet — running in preview mode.
-    </p>
-
-    <main>
       <section id="panel-radar" class="panel active" aria-label="Live Radar">
         <div class="panel-head">
           <p class="eyebrow">Live Pi Ecosystem Map</p>
@@ -957,16 +161,14 @@ html
               <option value="Taxi &amp; Delivery">All-Round (Taxi &amp; Delivery)</option>
               <option value="Taxi Rides Only">Taxi Rides Only</option>
               <option value="Food &amp; Grocery Delivery">Food &amp; Grocery Delivery</option>
-              <option value="Urgent Parts Courier">Urgent Parts &amp; Merchant Courier</option>
+              <option value="Urgent Parts &amp; Merchant Courier">Urgent Parts &amp; Merchant Courier</option>
             </select>
             <label for="drv-city">Operating City / Region</label>
             <input id="drv-city" type="text" placeholder="e.g. Rotterdam / Zaltbommel">
             <button id="driver-btn" class="submit-btn" type="submit">Register as Verified Driver</button>
           </form>
         </div>
-      </section>
-
-      <section id="panel-taxi" class="panel" aria-label="Rides and Delivery">
+      </section>      <section id="panel-taxi" class="panel" aria-label="Rides and Delivery">
         <div class="panel-head">
           <p class="eyebrow">On-Demand Transport &amp; Courier</p>
           <h2>Rides &amp; Express Delivery</h2>
@@ -974,160 +176,293 @@ html
         </div>
 
         <div class="filters" id="ride-modes" role="group" aria-label="Service mode">
-Wees voorzichtig met code.
-Taxi Ride
-Food Delivery
-Supermarket
-Urgent Parcel
-Airport
-B2B Dispatch
-Pickup / Store Address
-Use GPS
-Drop-off Destination
-Vehicle Class
-Standard (1.0x)
-Green EV (1.1x)
-Comfort / XL (1.35x)
+          <button type="button" class="chip active" data-service-mode="taxi">Taxi Ride</button>
+          <button type="button" class="chip" data-service-mode="food">Food Delivery</button>
+          <button type="button" class="chip" data-service-mode="grocery">Supermarket</button>
+          <button type="button" class="chip" data-service-mode="parcel">Urgent Parcel</button>
+          <button type="button" class="chip" data-service-mode="airport">Airport</button>
+          <button type="button" class="chip" data-service-mode="merchant">B2B Dispatch</button>
+        </div>
 
+        <form id="taxi-form" class="card-box">
+          <label for="pickup">Pickup / Store Address</label>
+          <div class="row">
+            <input id="pickup" type="text" required placeholder="Enter pickup address or use GPS">
+            <button id="use-gps" class="ghost-btn" type="button">Use GPS</button>
+          </div>
 
-When
-Now (Immediate)
-In 15 minutes
-In 30 minutes
-In 1 hour
+          <label for="destination">Drop-off Destination</label>
+          <input id="destination" type="text" required placeholder="Enter destination address">
 
+          <div class="grid-2">
+            <div>
+              <label for="vehicle-class">Vehicle Class</label>
+              <select id="vehicle-class">
+                <option value="standard">Standard (1.0x)</option>
+                <option value="ev">Green EV (1.1x)</option>
+                <option value="comfort">Comfort / XL (1.35x)</option>
+              </select>
+            </div>
+            <div>
+              <label for="schedule-time">When</label>
+              <select id="schedule-time">
+                <option value="now">Now (Immediate)</option>
+                <option value="15m">In 15 minutes</option>
+                <option value="30m">In 30 minutes</option>
+                <option value="1h">In 1 hour</option>
+              </select>
+            </div>
+          </div>
 
-Estimated Pi Total
-— Pi
-Enter both addresses to calculate distance and fare.
-Confirm & Pay with Pi
-Rate & Tip Your Driver in Pi
-Reward great service directly in Pi and boost your Pi Miles.
-★
-★
-★
-★
-★
-Driver Pi Username (optional)
-1 Pi
-2 Pi
-5 Pi
-10 Pi
+          <div class="quote-card">
+            <span class="meta">Estimated Pi Total</span>
+            <div id="fare-amount" class="fare">— <small>Pi</small></div>
+            <p id="fare-detail" class="fine">Enter both addresses to calculate distance and fare.</p>
+          </div>
 
-Send Rating & Tip in Pi
-24/7 Rescue & Vehicle Care
-SOS & Maintenance Plans
-Instant roadside help at your live GPS pin, or subscribe to a garage care plan.
-24/7 Emergency SOS
-Maintenance & Care
-Flat Tire
-Mobile tire repair or swap
-8 Pi
+          <button id="book-btn" class="pay-btn" type="submit">Confirm &amp; Pay with Pi</button>
+          <p id="taxi-status" class="status" role="status"></p>
+        </form>
 
+        <div class="card-box">
+          <h3>Rate &amp; Tip Your Driver in Pi</h3>
+          <p class="fine">Reward great service directly in Pi and boost your Pi Miles.</p>
+          <div class="star-row" role="group" aria-label="Driver rating">
+            <button type="button" class="star-btn active" data-stars="1">★</button>
+            <button type="button" class="star-btn active" data-stars="2">★</button>
+            <button type="button" class="star-btn active" data-stars="3">★</button>
+            <button type="button" class="star-btn active" data-stars="4">★</button>
+            <button type="button" class="star-btn active" data-stars="5">★</button>
+          </div>
+          <label for="tip-driver">Driver Pi Username (optional)</label>
+          <input id="tip-driver" type="text" placeholder="@driverusername">
+          <div class="tip-row">
+            <button type="button" class="chip tip-chip active" data-tip="1">1 Pi</button>
+            <button type="button" class="chip tip-chip" data-tip="2">2 Pi</button>
+            <button type="button" class="chip tip-chip" data-tip="5">5 Pi</button>
+            <button type="button" class="chip tip-chip" data-tip="10">10 Pi</button>
+          </div>
+          <button id="tip-btn" class="submit-btn" type="button">Send Rating &amp; Tip in Pi</button>
+          <p id="tip-status" class="status"></p>
+        </div>
+      </section>
 
-Dead Battery
-Jumpstart & battery check
-6 Pi
+      <section id="panel-sos" class="panel" aria-label="SOS and Car Care">
+        <div class="panel-head">
+          <p class="eyebrow">24/7 Rescue &amp; Vehicle Care</p>
+          <h2>SOS &amp; Maintenance Plans</h2>
+          <p class="lede">Instant roadside help at your live GPS pin, or subscribe to a garage care plan.</p>
+        </div>
 
+        <div class="subtabs" role="tablist">
+          <button type="button" class="subtab active" data-sub="sos-rescue">24/7 Emergency SOS</button>
+          <button type="button" class="subtab" data-sub="sos-plans">Maintenance &amp; Care</button>
+        </div>
 
-Towing Service
-Flatbed recovery to garage
-25 Pi
+        <div id="sub-sos-rescue" class="subpanel active">
+          <div class="sos-grid">
+            <button type="button" class="sos-card" data-service="flat-tire">
+              <strong>Flat Tire</strong>
+              <span class="meta">Mobile tire repair or swap</span>
+              <span class="price-tag">8 Pi</span>
+            </button>
+            <button type="button" class="sos-card" data-service="dead-battery">
+              <strong>Dead Battery</strong>
+              <span class="meta">Jumpstart &amp; battery check</span>
+              <span class="price-tag">6 Pi</span>
+            </button>
+            <button type="button" class="sos-card" data-service="towing">
+              <strong>Towing Service</strong>
+              <span class="meta">Flatbed recovery to garage</span>
+              <span class="price-tag">25 Pi</span>
+            </button>
+            <button type="button" class="sos-card" data-service="urgent-part">
+              <strong>Urgent Part</strong>
+              <span class="meta">Express parts courier</span>
+              <span class="price-tag">12 Pi</span>
+            </button>
+            <button type="button" class="sos-card" data-service="fuel-boost">
+              <strong>Fuel / EV Boost</strong>
+              <span class="meta">Emergency fuel or mobile charge</span>
+              <span class="price-tag">10 Pi</span>
+            </button>
+            <button type="button" class="sos-card" data-service="lockout">
+              <strong>Lockout Help</strong>
+              <span class="meta">Safe vehicle entry assistance</span>
+              <span class="price-tag">9 Pi</span>
+            </button>
+          </div>
 
+          <div class="live-box">
+            <span class="meta">Live Dispatch GPS</span>
+            <p id="gps-sos">Acquiring GPS coordinates…</p>
+          </div>
 
-Urgent Part
-Express parts courier
-12 Pi
+          <button id="sos-btn" class="pay-btn" type="button">Request SOS &amp; Pay with Pi</button>
+          <p id="sos-status" class="status" role="status"></p>
+          <p class="warn">In life-threatening accidents or medical emergencies, always call local emergency services first.</p>
+        </div>
 
+        <div id="sub-sos-plans" class="subpanel">
+          <h3 class="section-label">Garage Maintenance Subscriptions</h3>
+          <p class="fine">Monthly care plans at any participating RaPid partner garage.</p>
 
-Fuel / EV Boost
-Emergency fuel or mobile charge
-10 Pi
+          <div class="plan-list">
+            <div class="card-box">
+              <div class="row-between">
+                <strong>Basic Care Plan</strong>
+                <span class="price-tag">15 Pi/mo</span>
+              </div>
+              <p class="fine">Fluid top-ups, tire pressure &amp; seasonal safety check.</p>
+              <button type="button" class="submit-btn plan-buy" data-plan="Basic Care Plan" data-price="15">Subscribe in Pi</button>
+            </div>
 
+            <div class="card-box featured">
+              <div class="row-between">
+                <strong>Plus Care Plan</strong>
+                <span class="price-tag">29 Pi/mo</span>
+              </div>
+              <p class="fine">Includes oil &amp; filter service, diagnostics &amp; 10% parts discount.</p>
+              <button type="button" class="pay-btn plan-buy" data-plan="Plus Care Plan" data-price="29">Subscribe in Pi</button>
+            </div>
 
-Lockout Help
-Safe vehicle entry assistance
-9 Pi
+            <div class="card-box">
+              <div class="row-between">
+                <strong>Pro Fleet &amp; Priority</strong>
+                <span class="price-tag">49 Pi/mo</span>
+              </div>
+              <p class="fine">Full annual inspection, tire swap &amp; 24/7 priority SOS.</p>
+              <button type="button" class="submit-btn plan-buy" data-plan="Pro Fleet Plan" data-price="49">Subscribe in Pi</button>
+            </div>
+          </div>
 
-Live Dispatch GPS
-Acquiring GPS coordinates…
-Request SOS & Pay with Pi
-In life-threatening accidents or medical emergencies, always call local emergency services first.
-Garage Maintenance Subscriptions
-Monthly care plans at any participating RaPid partner garage.
-Basic Care Plan
-15 Pi/mo
-Fluid top-ups, tire pressure & seasonal safety check.
-Subscribe in Pi
-Plus Care Plan
-29 Pi/mo
-Includes oil & filter service, diagnostics & 10% parts discount.
-Subscribe in Pi
-Pro Fleet & Priority
-49 Pi/mo
-Full annual inspection, tire swap & 24/7 priority SOS.
-Subscribe in Pi
-On-Demand Car Care
+          <h3 class="section-label">On-Demand Car Care</h3>
+          <div class="plan-list">
+            <div class="card-box">
+              <div class="row-between">
+                <strong>Full OBD Diagnostic Scan</strong>
+                <span class="price-tag">7 Pi</span>
+              </div>
+              <p class="fine">Error code readout &amp; health report.</p>
+              <button type="button" class="ghost-btn full-btn plan-buy" data-plan="OBD Diagnostic Scan" data-price="7">Book Scan (7 Pi)</button>
+            </div>
+            <div class="card-box">
+              <div class="row-between">
+                <strong>Mobile Eco Car Wash</strong>
+                <span class="price-tag">9 Pi</span>
+              </div>
+              <p class="fine">Exterior &amp; interior clean at your location.</p>
+              <button type="button" class="ghost-btn full-btn plan-buy" data-plan="Mobile Eco Car Wash" data-price="9">Book Wash (9 Pi)</button>
+            </div>
+          </div>
+          <p id="plan-status" class="status"></p>
+        </div>
+      </section>
 
+      <section id="panel-miles" class="panel" aria-label="RaPid Pi Miles">
+        <div class="panel-head">
+          <p class="eyebrow">Pioneer Loyalty &amp; Social</p>
+          <h2>RaPid Pi Miles</h2>
+          <p class="lede">Earn Miles on every Pi payment, unlock public badges, and invite friends.</p>
+        </div>        <div class="miles-hero">
+          <div class="row-between">
+            <div>
+              <span class="meta">Your Balance</span>
+              <div id="miles-balance" class="fare">250 <small>Miles</small></div>
+            </div>
+            <div id="miles-tier" class="tier-badge">Bronze · 1.0x</div>
+          </div>
+          <div class="progress-track">
+            <div id="miles-bar" class="progress-fill" style="width: 33%"></div>
+          </div>
+          <p id="miles-next" class="fine">Connect your Pi Wallet to sync your live Miles &amp; badges.</p>
+        </div>
 
-Full OBD Diagnostic Scan
-7 Pi
-Error code readout & health report.
-Book Scan (7 Pi)
-Mobile Eco Car Wash
-9 Pi
-Exterior & interior clean at your location.
-Book Wash (9 Pi)
-Pioneer Loyalty & Social
-RaPid Pi Miles
-Earn Miles on every Pi payment, unlock public badges, and invite friends.
-Your Balance
-250 Miles
+        <div class="card-box">
+          <h3>Your Public Pioneer Badges</h3>
+          <p class="fine">Visible to drivers, merchants, and fellow Pioneers on RaPid.</p>
+          <div id="badge-list" class="badge-grid">
+            <span class="badge-pill">🏅 Early Pioneer</span>
+          </div>
+        </div>
 
-Bronze · 1.0x
-Connect your Pi Wallet to sync your live Miles & badges.
-Your Public Pioneer Badges
-Visible to drivers, merchants, and fellow Pioneers on RaPid.
-🏅 Early Pioneer
+        <div class="card-box">
+          <h3>Invite Pioneers &amp; Earn +250 Miles</h3>
+          <p class="fine">Both you and your invited friend receive <strong>+250 Pi Miles</strong> when they enter your Pi username.</p>
+          <div class="row">
+            <input id="my-ref-code" type="text" readonly value="Connect wallet to get code">
+            <button id="copy-ref-btn" class="ghost-btn" type="button">Copy</button>
+          </div>
+          <label for="claim-ref-input">Invited by someone? Enter their Pi username:</label>
+          <div class="row">
+            <input id="claim-ref-input" type="text" placeholder="@friendusername">
+            <button id="claim-ref-btn" class="submit-btn compact-btn" type="button">Claim</button>
+          </div>
+          <p id="ref-status" class="status"></p>
+        </div>
 
-Invite Pioneers & Earn +250 Miles
-Both you and your invited friend receive +250 Pi Miles when they enter your Pi username.
-Copy
-Invited by someone? Enter their Pi username:
-Claim
+        <h3 class="section-label">Redeem Pi Miles Vouchers</h3>
+        <div class="plan-list">
+          <div class="card-box">
+            <div class="row-between">
+              <strong>2 Pi Taxi &amp; Delivery Voucher</strong>
+              <span class="price-tag">500 Miles</span>
+            </div>
+            <p class="fine">Instant discount code for your next booking.</p>
+            <button type="button" class="ghost-btn full-btn redeem-btn" data-cost="500" data-reward="2 Pi Ride Voucher">Redeem Voucher</button>
+          </div>
+          <div class="card-box">
+            <div class="row-between">
+              <strong>Free Priority SOS Upgrade</strong>
+              <span class="price-tag">800 Miles</span>
+            </div>
+            <p class="fine">Jump to the front of the dispatch queue.</p>
+            <button type="button" class="ghost-btn full-btn redeem-btn" data-cost="800" data-reward="Priority SOS Pass">Redeem Pass</button>
+          </div>
+        </div>
 
-Redeem Pi Miles Vouchers
+        <h3 class="section-label">Recent Miles Activity</h3>
+        <div id="miles-history" class="biz-list"></div>
+      </section>
+    </main>
 
+    <footer class="legal-bar">
+      <a href="/privacy" data-legal="privacy">Privacy Policy</a>
+      <span>·</span>
+      <a href="/terms" data-legal="terms">Terms of Service</a>
+    </footer>
 
-2 Pi Taxi & Delivery Voucher
-Instant discount code for your next booking.
-500 Miles
+    <nav class="tabbar" role="tablist" aria-label="Main navigation">
+      <button type="button" class="tab active" data-tab="radar" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/></svg>
+        <span>Radar</span>
+      </button>
+      <button type="button" class="tab" data-tab="taxi" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16M4 16h16v3H4z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/></svg>
+        <span>Rides</span>
+      </button>
+      <button type="button" class="tab" data-tab="sos" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7l-9-5z"/><path d="M12 8v4m0 4h.01"/></svg>
+        <span>SOS &amp; Care</span>
+      </button>
+      <button type="button" class="tab" data-tab="miles" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.7 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>
+        <span>Pi Miles</span>
+      </button>
+    </nav>
+  </div>
 
+  <dialog id="legal-dialog" class="legal-dialog">
+    <div class="legal-dialog-bar">
+      <h2 id="legal-title">Legal</h2>
+      <button id="legal-close" class="text-btn" type="button">Close</button>
+    </div>
+    <div id="legal-body" class="legal-copy"></div>
+  </dialog>
 
+  <div id="toasts" aria-live="polite"></div>
 
-Free Priority SOS Upgrade
-Jump to the front of the dispatch queue.
-800 Miles
-
-Recent Miles Activity
-
-Privacy Policy
-·
-Terms of Service
-Radar
-
-
-
-Rides
-
-
-
-SOS & Care
-
-
-
-Pi Miles
-
-
-Legal
-Close
+  <script src="https://unpkg.com" crossorigin=""></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
