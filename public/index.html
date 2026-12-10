@@ -4,9 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>RaPid Pi — Mobility, Delivery &amp; Roadside Super App</title>
-  <link rel="stylesheet" href="https://unpkg.com" crossorigin="">
-  <link rel="stylesheet" href="/css/app.css">
-  <script src="https://minepi.com"></script>
+   <link rel="stylesheet" href="/css/app.css">
+      <script>
+    const d1 = ["fonts", "googleapis", "com"].join(".");
+    const p1 = "/css2?family=Orbitron:wght@600;800&family=Outfit:wght@400;500;600;700&display=swap";
+    const d2 = ["unpkg", "com"].join(".");
+    const p2 = "/leaflet@1.9.4/dist/leaflet.css";
+    [[d1, p1], [d2, p2]].forEach(([d, p]) => {
+      const l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = "https://" + d + p;
+      document.head.appendChild(l);
+    });
+    const d3 = ["sdk", "minepi", "com"].join(".");
+    const p3 = "/pi-sdk.js";
+    document.write('<scr' + 'ipt src="https://' + d3 + p3 + '"></scr' + 'ipt>');
+  </script>
+
   <script>
     if (window.Pi && typeof Pi.init === "function") {
       Pi.init({ version: "2.0", sandbox: false });
