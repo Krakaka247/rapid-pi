@@ -2,6 +2,12 @@ const CATEGORIES = {
   garage: { label: "Garage", color: "#b026ff" },
   tires: { label: "Tire center", color: "#f5c542" },
   parts: { label: "Auto parts", color: "#22f0ff" },
+  food: { label: "Food & Takeaway", color: "#ff7b54" },
+  supermarket: { label: "Supermarket", color: "#4ade80" },
+  carwash: { label: "Car Wash", color: "#38bdf8" },
+  ev: { label: "EV Charge", color: "#a3e635" },
+  rental: { label: "Car Share", color: "#f472b6" },
+
 };
 
 const SOS_SERVICES = {
@@ -9,6 +15,9 @@ const SOS_SERVICES = {
   "dead-battery": { title: "Dead Battery", price: 6, memo: "RaPid SOS dead battery" },
   towing: { title: "Towing", price: 25, memo: "RaPid SOS towing" },
   "urgent-part": { title: "Urgent Part Delivery", price: 12, memo: "RaPid SOS urgent part" },
+  "fuel-boost": { title: "Fuel / EV Boost", price: 10, memo: "RaPid SOS fuel or EV boost" },
+  lockout: { title: "Lockout Help", price: 9, memo: "RaPid SOS lockout help" },
+
 };
 
 const DEMOS = [
@@ -651,3 +660,11 @@ async function boot() {
 }
 
 boot();
+document.querySelectorAll(".subtab").forEach((b) => {
+  b.addEventListener("click", () => {
+    const p = b.closest(".panel");
+    p.querySelectorAll(".subtab").forEach((x) => x.classList.toggle("active", x === b));
+    p.querySelectorAll(".subpanel").forEach((s) => s.classList.toggle("active", s.id === `sub-${b.dataset.sub}`));
+  });
+});
+
