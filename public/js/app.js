@@ -692,4 +692,12 @@ document.querySelectorAll(".plan-buy").forEach((btn) => {
     runPiPayment({ amount: Number(btn.dataset.price), memo: btn.dataset.plan, metadata: { type: "care", plan: btn.dataset.plan } }, "plan-status");
   });
 });
+window.addEventListener("error", (e) => {
+  const el = document.getElementById("sos-status");
+  if (el) el.textContent = "JS error: " + (e.message || "unknown");
+});
+window.addEventListener("unhandledrejection", (e) => {
+  const el = document.getElementById("sos-status");
+  if (el) el.textContent = "Promise error: " + (e.reason?.message || e.reason || "unknown");
+});
 
