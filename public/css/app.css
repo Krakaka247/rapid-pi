@@ -473,3 +473,8 @@ img.mark { width: 42px !important; height: 42px !important; max-width: 42px !imp
 html, body { max-width: 100%; overflow-x: hidden; font-size: 16px; }
 .app { width: 100%; max-width: 480px !important; margin: 0 auto; }
 img, svg { max-width: 100%; }
+html, body { height: auto !important; min-height: 100dvh; overflow-y: auto !important; }
+.app { height: auto !important; min-height: 100dvh !important; overflow: visible !important; padding-bottom: 84px; }
+main { display: block !important; overflow: visible !important; flex: 1 0 auto; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; }
+.tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; z-index: 50; }
