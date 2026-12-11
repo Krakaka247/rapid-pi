@@ -68,7 +68,9 @@ async function callPiApi(endpoint, method = "GET", body = null) {
   const response = await fetch(`${PI_API_URL}${endpoint}`, options);
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const err = new Error(data.message || data.error || `Pi API error (${response.status})`);
+    const reason = data.message || data.error || `HTTP ${response.status}`;
+    console.error(`[Pi API] ${method} ${endpoint} -> ${response.status}:`, data);
+    const err = new Error(`Pi API (${response.status}): ${reason}`);
     err.status = response.status;
     err.data = data;
     throw err;

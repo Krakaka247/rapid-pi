@@ -51,6 +51,7 @@ const state = {
   tipStars: 5,
   tipAmount: 1,
   paying: false,
+  incompletePromise: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -170,24 +171,28 @@ async function onIncompletePaymentFound(payment) {
   const paymentId = payment && (payment.identifier || payment.paymentId);
   const txid = payment && payment.transaction && payment.transaction.txid;
   if (!paymentId) return;
-  try {
-    const res = await postJson("/api/payments/incomplete", {
-      paymentId,
-      txid,
-      username: state.user?.username || payment.user_uid || "",
-      amount: payment.amount,
-    });
-    if (res.action === "completed") {
-      toast("Pending Pi payment completed.");
-      if (state.user?.username) await loadPioneer(state.user.username);
-    } else if (res.action === "cancelled") {
-      toast("Cleared stale incomplete Pi payment.");
-    } else {
-      toast("Incomplete Pi payment processed.");
+  const run = (async () => {
+    try {
+      const res = await postJson("/api/payments/incomplete", {
+        paymentId,
+        txid,
+        username: state.user?.username || payment.user_uid || "",
+        amount: payment.amount,
+      });
+      if (res.action === "completed") {
+        toast("Pending Pi payment completed.");
+        if (state.user?.username) await loadPioneer(state.user.username);
+      } else if (res.action === "cancelled") {
+        toast("Cleared stale incomplete Pi payment.");
+      } else {
+        toast("Incomplete Pi payment processed.");
+      }
+    } catch (error) {
+      toast(`Incomplete payment error: ${error.message}`, true);
     }
-  } catch (error) {
-    toast(`Incomplete payment error: ${error.message}`, true);
-  }
+  })();
+  state.incompletePromise = run;
+  return run;
 }
 
 function renderWallet() {
@@ -208,9 +213,14 @@ async function connectWallet() {
   if (!piReady()) {
     throw new Error("Open RaPid Pi inside Pi Browser to connect your Pi Wallet.");
   }
+  state.incompletePromise = null;
   const auth = await Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
   state.user = auth.user || null;
   renderWallet();
+  if (state.incompletePromise) {
+    await state.incompletePromise.catch(() => {});
+    state.incompletePromise = null;
+  }
   if (state.user?.username) {
     toast(`Connected as @${state.user.username}`);
     await Promise.allSettled([
@@ -226,13 +236,18 @@ async function payWithPi({ amount, memo, purpose, metadata, statusEl }) {
     throw new Error("Open RaPid Pi in the Pi Browser to complete Pi payments.");
   }
   if (!state.user) await connectWallet();
+  if (state.incompletePromise) {
+    setStatus(statusEl, "Resolving previous incomplete Pi payment…");
+    await state.incompletePromise.catch(() => {});
+    state.incompletePromise = null;
+  }
 
   const numericAmount = Number(Number(amount).toFixed(2));
   if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
     throw new Error("Invalid Pi payment amount.");
   }
 
-  setStatus(statusEl, "Confirm payment in your Pi Wallet…");
+  setStatus(statusEl, `Opening Pi Wallet for ${numericAmount} π…`);
   const username = state.user?.username || "";
 
   return new Promise((resolve, reject) => {
@@ -260,7 +275,7 @@ async function payWithPi({ amount, memo, purpose, metadata, statusEl }) {
         },
         {
           onReadyForServerApproval: async (paymentId) => {
-            setStatus(statusEl, "Approving Pi payment on server…");
+            setStatus(statusEl, `Approving ${paymentId.slice(0, 8)}… on server`);
             try {
               await postJson("/api/payments/approve", {
                 paymentId,
@@ -269,12 +284,13 @@ async function payWithPi({ amount, memo, purpose, metadata, statusEl }) {
                 purpose,
                 metadata,
               });
+              setStatus(statusEl, "Approved! Confirm payment in Pi Wallet…");
             } catch (error) {
-              fail(new Error(`Approval failed: ${error.message}`));
+              fail(new Error(`Server approval failed: ${error.message}`));
             }
           },
           onReadyForServerCompletion: async (paymentId, txid) => {
-            setStatus(statusEl, "Finalizing on Pi blockchain…");
+            setStatus(statusEl, "Completing payment on Pi blockchain…");
             try {
               const result = await postJson("/api/payments/complete", {
                 paymentId,
@@ -288,14 +304,18 @@ async function payWithPi({ amount, memo, purpose, metadata, statusEl }) {
               if (username) loadActivity(username).catch(() => {});
               succeed({ paymentId, txid, result });
             } catch (error) {
-              fail(new Error(`Completion failed: ${error.message}`));
+              fail(new Error(`Server completion failed: ${error.message}`));
             }
           },
           onCancel: () => {
-            fail(Object.assign(new Error("Payment cancelled."), { code: "cancel" }));
+            fail(Object.assign(new Error("Payment cancelled in Pi Wallet."), { code: "cancel" }));
           },
-          onError: (error) => {
-            fail(new Error((error && error.message) || "Pi payment failed."));
+          onError: (error, payment) => {
+            const detail = (error && error.message) || "Pi Wallet payment error.";
+            if (payment && payment.identifier) {
+              postJson("/api/payments/incomplete", { paymentId: payment.identifier, username }).catch(() => {});
+            }
+            fail(new Error(detail));
           },
         }
       );
