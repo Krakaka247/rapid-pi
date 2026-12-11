@@ -478,7 +478,8 @@ html, body { height: auto !important; min-height: 100dvh; overflow-y: auto !impo
 main { display: block !important; overflow: visible !important; flex: 1 0 auto; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; }
 .tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; z-index: 50; }
-.brand { display: flex; align-items: center; gap: 10px; }
-.panel { display: none; padding: 14px; }
-.panel.active { display: block !important; }
-.subpanel.active { display: block !important; }
+.topbar { flex-direction: column !important; align-items: center !important; text-align: center; gap: 10px; }
+.brand { flex-direction: column !important; align-items: center !important; gap: 6px; }
+img.mark { width: 76px !important; height: 76px !important; max-width: 76px !important; flex: 0 0 76px !important; border-radius: 16px; }
+.panel.active, .subpanel.active { display: block !important; opacity: 1 !important; visibility: visible !important; height: auto !important; position: static !important; }
+#map { height: 280px !important; min-height: 280px !important; width: 100%; border-radius: 12px; }
