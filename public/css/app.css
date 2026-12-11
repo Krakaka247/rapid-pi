@@ -469,3 +469,7 @@ input:focus, select:focus, textarea:focus {
 .radar-sweep { display: none; }
 .topbar { padding-top: 14px !important; align-items: center; overflow: visible; }
 .logo { font-family: "Orbitron", sans-serif !important; line-height: 1.25 !important; }
+img.mark { width: 42px !important; height: 42px !important; max-width: 42px !important; border-radius: 10px; object-fit: cover; flex: 0 0 42px; }
+html, body { max-width: 100%; overflow-x: hidden; font-size: 16px; }
+.app { width: 100%; max-width: 480px !important; margin: 0 auto; }
+img, svg { max-width: 100%; }
